@@ -6,31 +6,21 @@
 <section>
     <h2 class="title is-3">Our Key Services</h2>
     <p>
-        This page outlines the main services, events, or activities described in the case study.
-        For the design stage, the entries below are static examples to demonstrate structure.
+        Below is a list of services currently offered by the organisation.
+        All items are loaded dynamically from the database via the Service model.
     </p>
 </section>
 
 <section class="mt-5">
-    <div class="box">
-        <h3 class="title is-4">Service Area One</h3>
-        <p>
-            Placeholder description of a primary service, including what it offers and who it benefits.
-        </p>
-    </div>
-
-    <div class="box">
-        <h3 class="title is-4">Service Area Two</h3>
-        <p>
-            Placeholder description of another important service or project within the organisation.
-        </p>
-    </div>
-
-    <div class="box">
-        <h3 class="title is-4">Service Area Three</h3>
-        <p>
-            Placeholder description of additional services that will later be populated from the database.
-        </p>
-    </div>
+    {% if services %}
+        {% for service in services %}
+            <div class="box mb-4">
+                <h3 class="title is-4">{{ service.title }}</h3>
+                <p>{{ service.short_description }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No active services have been configured yet.</p>
+    {% endif %}
 </section>
 {% endblock %}

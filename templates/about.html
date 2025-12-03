@@ -5,25 +5,22 @@
 {% block content %}
 <section>
     <h2 class="title is-3">About the Organisation</h2>
-    <p>
-        This page provides contextual information about the case study organisation, 
-        including its background, history, and strategic objectives. The text here 
-        can be replaced later with dynamic content drawn from the database.
-    </p>
-</section>
 
-<section class="mt-5">
-    <h3 class="title is-4">Background</h3>
-    <p>
-        Placeholder text describing when the organisation was founded, its original purpose,
-        and how it has evolved over time.
-    </p>
+    {% if organisation %}
+        <p>
+            {{ organisation.description }}
+        </p>
 
-    <h3 class="title is-4 mt-4">Strategic Goals</h3>
-    <ul>
-        <li>Goal 1 – improve service quality.</li>
-        <li>Goal 2 – enhance customer engagement.</li>
-        <li>Goal 3 – support long-term sustainability.</li>
-    </ul>
+        {% if organisation.founded_year %}
+            <p class="mt-3">
+                <strong>Founded:</strong> {{ organisation.founded_year }}
+            </p>
+        {% endif %}
+    {% else %}
+        <p>
+            Organisation information is not yet configured. 
+            Please create an OrganisationInfo entry via the admin interface.
+        </p>
+    {% endif %}
 </section>
 {% endblock %}
