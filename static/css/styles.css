@@ -28,3 +28,8 @@ aside ul li + li {
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
+
+.news-meta {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}

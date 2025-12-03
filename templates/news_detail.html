@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ news_item.title }} | Case Study Site{% endblock %}
+
+{% block content %}
+<article>
+    <h2 class="title is-3">{{ news_item.title }}</h2>
+    <p class="news-meta">
+        {{ news_item.published_date }}
+        {% if news_item.related_service %}
+            – related to {{ news_item.related_service.title }}
+        {% endif %}
+    </p>
+    <p>{{ news_item.summary }}</p>
+</article>
+
+<p class="mt-4">
+    <a href="{% url 'main:news_list' %}">&laquo; Back to all news</a>
+</p>
+{% endblock %}

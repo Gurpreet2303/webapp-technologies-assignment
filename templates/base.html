@@ -30,6 +30,8 @@
                 <a class="navbar-item" href="{% url 'main:home' %}">Home</a>
                 <a class="navbar-item" href="{% url 'main:about' %}">About</a>
                 <a class="navbar-item" href="{% url 'main:services' %}">Services</a>
+                <a class="navbar-item" href="{% url 'main:news_list' %}">News</a>
+                <a class="navbar-item" href="{% url 'main:contact' %}">Contact</a>
             </div>
         </div>
     </div>
@@ -37,30 +39,40 @@
 
 <main class="section">
     <div class="container">
+        <!-- flash messages -->
+        {% if messages %}
+            <div class="mb-4">
+                {% for message in messages %}
+                    <div class="notification is-success">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
         <div class="columns">
             <!-- Main content -->
             <div class="column is-two-thirds">
                 {% block content %}
-                <!-- page content -->
                 {% endblock %}
             </div>
 
             <!-- Sidebar / secondary content -->
             <aside class="column is-one-third">
-                {% block sidebar %}
                 <div class="box">
                     <h3 class="title is-5">Quick Links</h3>
                     <ul>
                         <li><a href="{% url 'main:home' %}">Home</a></li>
                         <li><a href="{% url 'main:about' %}">About</a></li>
                         <li><a href="{% url 'main:services' %}">Services</a></li>
+                        <li><a href="{% url 'main:news_list' %}">News</a></li>
+                        <li><a href="{% url 'main:contact' %}">Contact</a></li>
                     </ul>
                 </div>
                 <div class="box">
                     <h3 class="title is-5">Latest Updates</h3>
                     <p>Placeholder text for future dynamic updates about the case study organisation.</p>
                 </div>
-                {% endblock %}
             </aside>
         </div>
     </div>
@@ -69,8 +81,26 @@
 <footer class="footer">
     <div class="content has-text-centered">
         <p>
-            &copy; {{ now|default:"2025" }} Case Study Organisation. All rights reserved.
+            &copy; 2025
+            {% if organisation and organisation.name %}
+                {{ organisation.name }}
+            {% else %}
+                Case Study Organisation
+            {% endif %}
+            . All rights reserved.
         </p>
+
+        {% if organisation %}
+            <p class="is-size-7">
+                {% if organisation.location %}
+                    Location: {{ organisation.location }} |
+                {% endif %}
+                {% if organisation.contact_email %}
+                    Contact: {{ organisation.contact_email }}
+                {% endif %}
+            </p>
+        {% endif %}
+
         <p class="is-size-7">
             Built for Leeds Beckett University – Web Application Technologies.
         </p>

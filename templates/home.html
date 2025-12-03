@@ -12,16 +12,19 @@
         {% endif %}
     </h2>
 
-    {% if organisation %}
+    {% if organisation and organisation.tagline %}
         <p class="subtitle">
             {{ organisation.tagline }}
         </p>
+    {% endif %}
+
+    {% if organisation %}
         <p>
             {{ organisation.description }}
         </p>
     {% else %}
         <p>
-            Organisation details have not been added yet. 
+            Organisation details have not been added yet.
             Please log in to the admin site and create an OrganisationInfo record.
         </p>
     {% endif %}
@@ -35,7 +38,12 @@
             {% for service in featured_services %}
                 <div class="column is-one-third">
                     <div class="box">
-                        <h4 class="title is-5">{{ service.title }}</h4>
+                        <h4 class="title is-5">
+                            {% if service.icon_name %}
+                                [{{ service.icon_name }}]
+                            {% endif %}
+                            {{ service.title }}
+                        </h4>
                         <p>{{ service.short_description }}</p>
                     </div>
                 </div>
@@ -43,6 +51,32 @@
         </div>
     {% else %}
         <p>No services have been added yet. Use the Django admin to create some.</p>
+    {% endif %}
+</section>
+
+<section class="mt-5">
+    <h3 class="title is-4">Latest News</h3>
+
+    {% if latest_news %}
+        <ul>
+            {% for item in latest_news %}
+                <li class="mb-3">
+                    <strong>{{ item.title }}</strong><br>
+                    <span class="news-meta">
+                        {{ item.published_date }}
+                        {% if item.related_service %}
+                            – related to {{ item.related_service.title }}
+                        {% endif %}
+                    </span><br>
+                    <span>{{ item.summary|truncatechars:120 }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+        <p class="mt-2">
+            <a href="{% url 'main:news_list' %}">View all news &raquo;</a>
+        </p>
+    {% else %}
+        <p>No news items have been published yet.</p>
     {% endif %}
 </section>
 {% endblock %}

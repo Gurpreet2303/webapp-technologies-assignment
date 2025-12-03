@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ service.title }} | Case Study Site{% endblock %}
+
+{% block content %}
+<section>
+    <h2 class="title is-3">{{ service.title }}</h2>
+    {% if service.icon_name %}
+        <p class="tag is-info mb-3">{{ service.icon_name }}</p>
+    {% endif %}
+    <p>{{ service.short_description }}</p>
+</section>
+
+<section class="mt-5">
+    <h3 class="title is-4">Related News</h3>
+    {% if related_news %}
+        <ul>
+            {% for item in related_news %}
+                <li class="mb-2">
+                    <a href="{% url 'main:news_detail' slug=item.slug %}">
+                        {{ item.title }}
+                    </a>
+                    <span class="news-meta"> – {{ item.published_date }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No related news items yet.</p>
+    {% endif %}
+</section>
+
+<p class="mt-4">
+    <a href="{% url 'main:services' %}">&laquo; Back to all services</a>
+</p>
+{% endblock %}

@@ -11,16 +11,36 @@
     </p>
 </section>
 
+<section class="mt-4">
+    <form method="get" class="field has-addons">
+        <div class="control is-expanded">
+            <input class="input" type="text" name="q" placeholder="Search services..."
+                   value="{{ query }}">
+        </div>
+        <div class="control">
+            <button class="button is-primary" type="submit">Search</button>
+        </div>
+    </form>
+</section>
+
 <section class="mt-5">
     {% if services %}
         {% for service in services %}
             <div class="box mb-4">
-                <h3 class="title is-4">{{ service.title }}</h3>
+                <h3 class="title is-4">
+                    {% if service.icon_name %}
+                        [{{ service.icon_name }}]
+                    {% endif %}
+                    {{ service.title }}
+                </h3>
                 <p>{{ service.short_description }}</p>
+                <p class="mt-2">
+                    <a href="{% url 'main:service_detail' slug=service.slug %}">View details &raquo;</a>
+                </p>
             </div>
         {% endfor %}
     {% else %}
-        <p>No active services have been configured yet.</p>
+        <p>No active services matched your search.</p>
     {% endif %}
 </section>
 {% endblock %}

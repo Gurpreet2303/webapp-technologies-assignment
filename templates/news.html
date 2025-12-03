@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}News | Case Study Site{% endblock %}
+
+{% block content %}
+<section>
+    <h2 class="title is-3">News &amp; Updates</h2>
+    <p>
+        This page lists news items and announcements about the case study organisation.
+        All entries are stored in the NewsItem model and managed via the Django admin.
+    </p>
+</section>
+
+<section class="mt-5">
+    {% if news_items %}
+        {% for item in news_items %}
+            <article class="box mb-4">
+                <h3 class="title is-4">
+                    <a href="{% url 'main:news_detail' slug=item.slug %}">
+                        {{ item.title }}
+                    </a>
+                </h3>
+                <p class="news-meta">
+                    {{ item.published_date }}
+                    {% if item.related_service %}
+                        – related to {{ item.related_service.title }}
+                    {% endif %}
+                </p>
+                <p>{{ item.summary|truncatechars:200 }}</p>
+                <p class="mt-2">
+                    <a href="{% url 'main:news_detail' slug=item.slug %}">Read more &raquo;</a>
+                </p>
+            </article>
+        {% endfor %}
+    {% else %}
+        <p>No news items have been published yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

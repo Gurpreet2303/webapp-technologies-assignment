@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | Case Study Site{% endblock %}
+
+{% block content %}
+<section>
+    <h2 class="title is-3">Contact Us</h2>
+    <p>
+        Use the form below to send a message to the case study organisation.
+        Messages are stored securely and an email notification is generated.
+    </p>
+</section>
+
+<section class="mt-5">
+    <form method="post">
+        {% csrf_token %}
+        <div class="field">
+            <label class="label">Name</label>
+            <div class="control">
+                {{ form.name }}
+            </div>
+            {% if form.name.errors %}
+                <p class="help is-danger">{{ form.name.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <div class="field">
+            <label class="label">Email</label>
+            <div class="control">
+                {{ form.email }}
+            </div>
+            {% if form.email.errors %}
+                <p class="help is-danger">{{ form.email.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <div class="field">
+            <label class="label">Subject</label>
+            <div class="control">
+                {{ form.subject }}
+            </div>
+            {% if form.subject.errors %}
+                <p class="help is-danger">{{ form.subject.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <div class="field">
+            <label class="label">Message</label>
+            <div class="control">
+                {{ form.message }}
+            </div>
+            {% if form.message.errors %}
+                <p class="help is-danger">{{ form.message.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <div class="field">
+            <div class="control">
+                <button class="button is-primary" type="submit">Send message</button>
+            </div>
+        </div>
+    </form>
+</section>
+{% endblock %}
