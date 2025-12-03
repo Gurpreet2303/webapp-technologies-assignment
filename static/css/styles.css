@@ -1,0 +1,30 @@
+/* General typography tweaks */
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Add a little spacing between sections */
+.section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+/* Custom link styling in sidebar */
+aside ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+aside ul li + li {
+    margin-top: 0.3rem;
+}
+
+/* Simple hover effect on boxes */
+.box {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
